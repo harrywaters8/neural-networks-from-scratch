@@ -8,7 +8,7 @@ with a single neuron and working up to a network that teaches itself.
 | File | What it does |
 |---|---|
 | `single_neuron.py` | One neuron (a perceptron) that learns AND from examples |
-| `xor_by_hand.py` | Three neurons that solve XOR, using weights I chose myself |
+| `xor_by_hand.py` | Three neurons that solve XOR, using weights set by hand |
 | `xor_scalar.py` | A network that learns XOR itself, one number at a time |
 | `xor_matrix.py` | The same idea using NumPy matrices, a whole layer at a time |
 
