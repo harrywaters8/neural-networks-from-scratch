@@ -1,35 +1,55 @@
-# Learning Neuron
+# Neural networks from scratch
 
-A single neuron (a perceptron) that learns the AND logic gate purely from
-examples. The AND rule is never written in code - the neuron works it out for
-itself by adjusting its own weights.
+I'm learning how neural networks work by building them in Python, starting
+with a single neuron and working up to a network that teaches itself.
+
+## The files
+
+| File | What it does |
+|---|---|
+| `single_neuron.py` | One neuron (a perceptron) that learns AND from examples |
+| `xor_by_hand.py` | Three neurons that solve XOR, using weights I chose myself |
+| `xor_scalar.py` | A network that learns XOR itself, one number at a time |
+| `xor_matrix.py` | The same idea using NumPy matrices, a whole layer at a time |
 
 ## How it works
 
-The neuron takes two inputs, multiplies each by a weight, adds them up along
-with a bias, and fires (outputs 1) if the total is above zero, otherwise it
-outputs 0.
+Each neuron multiplies its inputs by weights, adds them up along with a bias,
+and turns the total into an output. The networks that learn then repeat four
+steps:
 
-It starts with all weights at zero, so it guesses blindly. Then it trains: for
-each example it makes a guess, measures the error (the correct answer minus its
-guess), and nudges each weight slightly to be less wrong. Repeating this over
-the examples many times, gradually moves the
-weights until the neuron reproduces the AND truth table.
+1. **Guess** using the current weights
+2. **Check** how wrong the guess was
+3. **Blame** each neuron for its share of the error (backpropagation)
+4. **Nudge** the weights to be slightly less wrong
+
+The rule for XOR is never written in the code. The network finds weights that
+work from four examples.
 
 ## What I learned
 
-- The neuron discovers the rule from data instead of being told it. Change the
-  answers in the `data` table to the OR truth table and the exact same code
-  learns OR instead - no logic rewritten.
-- It needs several passes to learn. Each epoch only nudges the weights a little,
-  so after one or two passes it is still wrong on some inputs. It takes a handful
-  of epochs before the weights settle into the right values.
-- A single neuron can only draw one straight line through the inputs. AND works
-  because one line can separate the single (1,1) case from the rest. This is also
-  why a single neuron cannot learn XOR - no straight line can separate it, which
-  is the reason real networks need a hidden layer.
+- A single neuron can only draw one straight line through the inputs. That is
+  enough for AND and OR, but no straight line can separate XOR.
+- Adding a hidden layer fixes this, because each hidden neuron can spot
+  something different and the output neuron combines them.
+- Weights have to start random. If the hidden neurons started the same, they
+  would get the same nudges and never become different.
+- Training can get stuck on an unlucky start. With two hidden neurons it
+  failed about 1 time in 5, and with three it hardly ever did.
+- Matrices don't change the maths, but they make a network much easier to
+  grow. Adding neurons means changing a few numbers, not writing new lines.
 
 ## How to run
 
-Run `neuron.py` with Python 3. Change the `data` table to teach it a different
-logic gate.
+You need Python 3. `xor_matrix.py` also needs NumPy:
+
+```
+pip install numpy
+```
+
+Then run any file, for example `python xor_scalar.py`. If an XOR network
+doesn't get all four answers right, run it again for new random weights.
+
+## Next
+
+Recognising handwritten digits, then my own handwriting.
