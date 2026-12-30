@@ -11,6 +11,7 @@ with a single neuron and working up to a network that teaches itself.
 | `xor_by_hand.py` | Three neurons that solve XOR, using weights set by hand |
 | `xor_scalar.py` | A network that learns XOR itself, one number at a time |
 | `xor_matrix.py` | The same idea using NumPy matrices, a whole layer at a time |
+| `digit_recogniser.py` | Learns to read handwritten digits from the MNIST dataset |
 
 ## How it works
 
@@ -50,6 +51,14 @@ pip install numpy
 Then run any file, for example `python xor_scalar.py`. If an XOR network
 doesn't get all four answers right, run it again for new random weights.
 
+## The digit recogniser
+
+`digit_recogniser.py` uses the same four steps on 28 x 28 pictures of
+handwritten digits. It has 784 inputs, 16 hidden neurons and 10 outputs, one
+for each digit, and gets about 94% right. It needs NumPy and Matplotlib
+(`pip install numpy matplotlib`).
+
 ## Next
 
-Recognising handwritten digits, then my own handwriting.
+I'm now working on a handwriting recognition tool, starting with getting the
+network to read digits I've written myself.
